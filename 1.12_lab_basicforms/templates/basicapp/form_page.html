@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <title>Support Ticket Form</title>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Support Ticket Form</h1>
+            <form method="POST" novalidate>
+                                                      <!--{{form.as_p}}-->
+                {% csrf_token %}                      <!-- to not getting CSRF error from the web page -->
+
+                <!-- full name field-->
+                <div class = "form-group">
+                    <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+                    {{ form.full_name }}
+                    {% if form.full_name.errors %}
+                        <ul class="errolist">
+                            {% for error in form.full_name.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <!-- Email field-->
+                <div class = "form-group">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <ul class="errolist">
+                            {% for error in form.email.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <!-- Message field-->
+                <div class = "form-group">
+                    <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                    {{ form.message}}
+                    {% if form.message.errors %}
+                        <ul class="errolist">
+                            {% for error in form.message.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>  
+
+                <input type="submit" class="btn btn-primary" value="Submit Ticket">  
+                <!--button type="submit" class="btn-submit">Submit Ticket</button>-->
+            </form>
+        </div>
+    </body>
+</html>

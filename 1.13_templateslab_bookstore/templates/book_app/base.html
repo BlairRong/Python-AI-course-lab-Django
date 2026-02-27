@@ -1,0 +1,27 @@
+<!--Step to do templates heritence
+FIND THE REPETETIVE PARTS OF YOUR PROJECT, things like navbar,picture. 
+CREATE A BASE TEMPLATE OF THEM
+SET THE TAGS IN THE BASE TEMPALTE
+EXTEND AND CALL THOSE TAGS ANYWHERE -->
+
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <nav class="'navbar navbar-default navbar-static-top">
+            <div class="container">
+                <ul class="nav navbar-nav">
+                    <li><a class="navbar-brand" href="{% url 'index' %}">HOME_PAGE</a></li>
+                    <li><a class="navbar-link" href="{% url 'admin:index' %}">Admin</a></li>
+                    <li><a class="navbar-link" href="{% url 'book_app:about' %}">About</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="container">
+            {% block body_block %}
+            <!--Anything outside of this will be inherited if you extend!-->
+            {% endblock %}
+        </div>
+    </body>
+</html>

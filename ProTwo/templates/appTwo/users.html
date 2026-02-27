@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Please sign up here!</h1>
+            <form method="POST">
+                {{form.as_p}}
+                {% csrf_token %}
+                <input type="submit" class="btn btn-primary" value="Submit">
+            </form>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+<!--       {% if users %}
+
+        <ol>
+            {% for person in users %}
+            <li>User Info</li>
+                <ul>
+                    <li>First Name: {{person.first_name}}</li>
+                    <li>Last Name: {{person.last_name}}</li>
+                    <li>Email: {{person.email}}</li>
+                </ul>
+            {% endfor %}
+        </ol>
+        
+        {% endif %} -->

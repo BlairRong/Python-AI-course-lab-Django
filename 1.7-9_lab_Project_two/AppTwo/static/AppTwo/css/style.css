@@ -1,0 +1,46 @@
+/* style.css */
+/* 1. 改变背景颜色 */
+body {
+    background-color: #f0f8ff;  /* 浅蓝色背景 */
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* 2. 改变标题样式（颜色 + 字体大小） */
+h1 {
+    color: #2c3e50;  /* 深蓝色 */
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/* 3. 段落样式 */
+p {
+    color: #34495e;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* 4. 图片边框样式 */
+img {
+    border: 5px solid #3498db;  /* 蓝色边框 */
+    border-radius: 10px;        /* 圆角边框 */
+    display: block;
+    margin: 20px auto;         /* 居中显示 */
+    max-width: 80%;            /* 响应式宽度 */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);  /* 阴影效果 */
+}
+
+/* 5. 容器样式 */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+

@@ -1,0 +1,39 @@
+<!--备注-->
+{% load static %}
+<html>
+    <head>
+        <title>Class Information</title>
+        <link rel="stylesheet" href="{% static 'AppTwo/css/style.css' %}">  <!--<link rel="stylesheet" href="{% static 'css/style.css' %}"> --> <!--如果使用项目级别 链接css文件-->
+    </head>
+    <body>
+        <h1>Hi! Welcome</h1>
+        <h2>Here are your access records:</h2>
+
+        <div class = "django">
+            {% if access_records %}
+            <table>
+                <thead>
+                    <th>Site Name</th>
+                    <th>Date Accessd</th>
+                </thead>
+                {% for acc in access_records %}
+                <tr>
+                    <td>{{ acc.name }}</td>
+                    <td>{{ acc.date }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>NO ACCESS RECORDS FOUND!</p>
+            {% endif %}
+        </div>
+        
+    <!--<div class="container">
+        <h1>{{welcome_message}}</h1> 
+        <p><strong>Course:</strong> {{course_name}}</p>
+        <p><strong>Instructor:</strong> {{My_name}}</p>
+        <p><strong>Number of students today:</strong> {{students_today}}</p>
+        <img src="{% static 'AppTwo/images/django_logo.png' %}" alt="Django Logo">  -->     <!--<img src="{% static 'images/django_logo.png' %}" alt="Django Logo">-->
+    <!-- </div> -->
+    </body>
+</html>

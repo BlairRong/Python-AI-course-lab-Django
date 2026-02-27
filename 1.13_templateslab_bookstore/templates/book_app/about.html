@@ -1,0 +1,15 @@
+{% extends "book_app/base.html" %}
+
+{% block title %}
+About Us - Bookstore
+{% endblock %}
+
+{% block body_block %}
+<h1>Bookstore's History</h1>
+<p> This book store is established in 2009, and owned by a lady from China, is aim to encourge people get more knowledge. </p>
+<ul>
+    <li><a href="{% url 'book_app:book' %}"> THE BOOK PAGE</a></li>
+    <li><a href="{% url 'admin:index' %}"> LINK TO ADMIN</a></li>
+</ul>
+
+{% endblock %}

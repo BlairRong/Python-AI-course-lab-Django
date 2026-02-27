@@ -1,0 +1,78 @@
+<!--Home page - blog-->>
+
+{% extends "basic_app/base.html" %}
+{% block body_block %}
+<div class="container mt-5">
+    <div class="jumbotron text-center bg-light p-5 rounded">
+        <h1 class="display-4">Welcome to the Members-Only Community</h1>
+        <p class="lead">This blog is visible to everyone, but you need to login to see comments and access member-only features.</p >
+        
+        {% if not user.is_authenticated %}
+            <hr class="my-4">
+            <p>Join our community to participate in discussions and access exclusive content.</p >
+            <div class="mt-4">
+                <a class="btn btn-primary btn-lg" href="{% url 'basic_app:register' %}" role="button">Register Now</a >
+                <a class="btn btn-outline-primary btn-lg" href="{% url 'user_login' %}" role="button">Login</a >
+            </div>
+        {% else %}
+            <hr class="my-4">
+            <div class="alert alert-success">
+                <h4>Welcome back, {{ user.username }}!</h4>
+                <p>You have access to all member-only features.</p >
+                <div class="mt-3">
+                    <a href="{% url 'profile' %}" class="btn btn-success">View Your Profile</a >
+                    <a href="#" class="btn btn-outline-success">View Member Posts</a >
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- 博客文章列表 -->
+    <div class="row mt-5">
+        <div class="col-md-8">
+            <h2>Latest Blog Posts</h2>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Post Title 1</h5>
+                    <p class="card-text">This is a public post that everyone can see.</p >
+                    <p class="card-text"><small class="text-muted">Posted on January 15, 2026</small></p >
+                    
+                    {% if user.is_authenticated %}
+                        <div class="comments-section mt-3">
+                            <h6>Comments:</h6>
+                            <ul class="list-group">
+                                <li class="list-group-item">Member1: Great post!</li>
+                                <li class="list-group-item">Member2: Thanks for sharing!</li>
+                            </ul>
+                            <div class="mt-2">
+                                <input type="text" class="form-control" placeholder="Add a comment...">
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info mt-3">
+                            <i class="bi bi-lock"></i> 
+                            <a href="{% url 'user_login' %}">Login</a > to view and post comments.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- 更多博客文章... -->
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Community Stats
+                </div>
+                <div class="card-body">
+                    <p><strong>Total Members:</strong> 1,234</p >
+                    <p><strong>Total Posts:</strong> 567</p >
+                    <p><strong>Online Now:</strong> 42</p >
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
